@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLABE Interbancaria</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e9efe2, #f8f6f1);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.card {
+    background: #ffffff;
+    width: 430px;
+    padding: 60px 45px;
+    border-radius: 25px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Línea decorativa superior */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #c6a75e, #e8d9a8, #c6a75e);
+    border-radius: 5px;
+}
+
+.logo {
+    width: 150px;
+    margin-bottom: 30px;
+    opacity: 0.95;
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: #9a8757;
+    margin-bottom: 30px;
+}
+
+.numero {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #f9f7f2;
+    border: 1px solid #e6dcc5;
+    color: #3d3d3d;
+    margin-bottom: 35px;
+    transition: 0.3s ease;
+}
+
+.numero:hover {
+    box-shadow: 0 5px 20px rgba(198,167,94,0.15);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.copiar {
+    background: linear-gradient(90deg, #c6a75e, #e8d9a8);
+    color: #3d3d3d;
+}
+
+.copiar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(198,167,94,0.25);
+}
+
+.whatsapp {
+    background: #111;
+    color: #fff;
+}
+
+.whatsapp:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b6a477;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <img src="logo cannelle.png" alt="Logo" class="logo">
+
+    <h2>CLABE INTERBANCARIA</h2>
+
+    <div class="numero" id="clabe">
+        014095606324611185
+    </div>
+
+    <button class="copiar" onclick="copiarNumero()">
+        COPIAR CLABE
+    </button>
+
+    <button class="whatsapp" onclick="abrirWhatsApp()">
+        CONTACTAR POR WHATSAPP
+    </button>
+
+    <div class="footer">
+        MAISON • CANNELLE • EST.2017
+    </div>
+
+</div>
+
+<script>
+function copiarNumero() {
+    const texto = document.getElementById("clabe").innerText;
+    navigator.clipboard.writeText(texto).then(() => {
+        alert("CLABE copiada correctamente");
+    });
+}
+
+function abrirWhatsApp() {
+    const numero = "523141245973";
+    const url = "https://wa.me/" + numero;
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
